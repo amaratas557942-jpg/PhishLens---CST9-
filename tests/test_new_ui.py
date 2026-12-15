@@ -178,3 +178,14 @@ def test_day_label_and_preview():
     assert utils.day_label(datetime(2025, 3, 2, tzinfo=timezone.utc).timestamp(), "UTC", now) == "Mar 2, 2025"
     assert utils.preview_text("x" * 50).endswith("…") and len(utils.preview_text("x" * 50)) == 34
     assert utils.preview_text("a\n\nb   c") == "a b c"
+
+
+def test_demo_accounts_from_secrets_can_log_in(app):
+    app.secrets["demo_accounts"] = [
+        {"username": "juan", "password": "pass1234", "name": "Juan Dela Cruz", "email": "juan@example.com"}]
+    at = app.run()
+    at.text_input(key="login_user").input("juan")
+    at.text_input(key="login_pass").input("pass1234")
+    at.button(key="login_btn").click().run()
+    assert not at.exception
+    assert at.session_state["user"] == "juan"

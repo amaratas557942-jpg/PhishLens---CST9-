@@ -115,7 +115,7 @@ These links are made up. Paste them into a message to try the pop-up.
 - P1, P2: name and email on accounts.
 - U1 to U4: chat list, user search, speed, list layout and avatars.
 
-**Automated tests.** 126 tests pass. They run against `LocalStore` and `streamlit.testing.v1.AppTest`. A guard in `conftest.py` makes any test fail if it tries to create a `FirestoreStore`.
+**Automated tests.** 132 tests pass. They run against `LocalStore` and `streamlit.testing.v1.AppTest`. A guard in `conftest.py` makes any test fail if it tries to create a `FirestoreStore`.
 
 **Not covered or not done:**
 
@@ -165,12 +165,18 @@ python3 -m venv .venv
 
 Open `http://127.0.0.1:3000`. Without secrets, the app uses a local file `.local_store.json`.
 
+## Demo accounts (no database needed)
+
+Without a `[firebase]` table, the app stores accounts and messages in `.local_store.json`. On Streamlit Community Cloud that file is lost whenever the app restarts, for example after it sleeps. To keep demo accounts available, list them in the secrets as `[[demo_accounts]]` entries (see `.streamlit/secrets.toml.example`). The app creates any that are missing each time it starts and never changes existing ones. Messages sent during a session are still lost on a restart.
+
+On Streamlit Community Cloud, paste the TOML into App settings > Secrets. Locally, put it in `.streamlit/secrets.toml`.
+
 ## Firebase setup (Cloud Firestore)
 
 1. Create a project in the Firebase console.
 2. Open Build > Firestore Database. Create a database in production mode.
 3. Open Project settings > Service accounts. Click "Generate new private key". A JSON file downloads.
-4. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Paste the values from the JSON file into the `[firebase]` table.
+4. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Uncomment the `[firebase]` table and paste the values from the JSON file into it. Never leave placeholder values in that table: with a `[firebase]` table the app connects to Firestore.
 5. Run the same `streamlit run` command as above.
 
 Never commit `.streamlit/secrets.toml`. It is in `.gitignore`.
