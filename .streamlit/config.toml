@@ -1,0 +1,75 @@
+# Streamlit settings for PhishLens Chat. Streamlit Community Cloud reads this file from the repo.
+
+[server]
+# Serves the files in static/ (the self-hosted fonts) at app/static/.
+enableStaticServing = true
+
+# Shared look: Inter for text, Plus Jakarta Sans for headings, rounder corners.
+# The fonts are self-hosted (static/fonts, SIL Open Font License), so no outside font service is needed.
+[theme]
+font = "Inter, system-ui, sans-serif"
+headingFont = "'Plus Jakarta Sans', Inter, sans-serif"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+baseRadius = "0.75rem"
+buttonRadius = "0.65rem"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-latin-600-normal.woff2"
+weight = 600
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-latin-700-normal.woff2"
+weight = 700
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-latin-800-normal.woff2"
+weight = 800
+
+# Separate light and dark themes, so the app follows each viewer's system setting.
+# Brand: deep navy with a cyan accent. Cyan-700 keeps white button text readable.
+[theme.light]
+primaryColor = "#0E7490"
+backgroundColor = "#F7FAFC"
+secondaryBackgroundColor = "#E8F1F6"
+textColor = "#0F172A"
+linkColor = "#0E7490"
+borderColor = "#D4E1EA"
+
+[theme.light.sidebar]
+backgroundColor = "#EEF4F8"
+
+[theme.dark]
+primaryColor = "#0891B2"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#131D33"
+textColor = "#E6EDF7"
+linkColor = "#22D3EE"
+borderColor = "#24324F"
+
+[theme.dark.sidebar]
+backgroundColor = "#0E1628"
+
+[client]
+# Hide developer menu items (Deploy, Rerun, Settings) from people using the app.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

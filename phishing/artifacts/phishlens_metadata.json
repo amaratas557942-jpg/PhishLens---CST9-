@@ -1,0 +1,267 @@
+{
+  "model": "RandomForestClassifier",
+  "sklearn_version": "1.9.1",
+  "dataset": "PhiUSIIL Phishing URL (Website), UCI id 967 + Sahingoz et al. (2019) phishing URL dataset",
+  "deployed_variant": "Config D: Improved (two datasets, subdomain-shape features)",
+  "positive_class": "phishing (1)",
+  "selected_features": [
+    "hostname_length",
+    "tld_length",
+    "is_ip",
+    "has_port",
+    "hostname_hyphens",
+    "hostname_digits",
+    "has_punycode",
+    "is_shortener",
+    "hostname_entropy",
+    "is_https",
+    "suspicious_word_count",
+    "brand_in_host_outside_domain",
+    "num_at",
+    "double_slash_in_path",
+    "has_risky_extension",
+    "deep_subdomains",
+    "tld_in_subdomain"
+  ],
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 20,
+    "min_samples_split": 2,
+    "min_samples_leaf": 2,
+    "max_features": 0.5,
+    "class_weight": null
+  },
+  "risk_bands": [
+    {
+      "min": 0.0,
+      "max": 0.3,
+      "level": "Low"
+    },
+    {
+      "min": 0.3,
+      "max": 0.7,
+      "level": "Medium"
+    },
+    {
+      "min": 0.7,
+      "max": 1.0,
+      "level": "High"
+    }
+  ],
+  "decision_threshold": 0.5,
+  "experiments": {
+    "A: Baseline": {
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": null
+      },
+      "cv_mean": {
+        "accuracy": 0.9573,
+        "f1": 0.9491,
+        "roc_auc": 0.9727,
+        "precision": 0.9683,
+        "recall": 0.9306
+      },
+      "cv_std": {
+        "accuracy": 0.0021,
+        "f1": 0.0024,
+        "roc_auc": 0.0014,
+        "precision": 0.0033,
+        "recall": 0.003
+      },
+      "test": {
+        "accuracy": 0.9599,
+        "f1": 0.952,
+        "roc_auc": 0.9753,
+        "precision": 0.9727,
+        "recall": 0.9323
+      }
+    },
+    "B: Regularized": {
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "class_weight": null
+      },
+      "cv_mean": {
+        "accuracy": 0.9575,
+        "f1": 0.9487,
+        "roc_auc": 0.9767,
+        "precision": 0.98,
+        "recall": 0.9193
+      },
+      "cv_std": {
+        "accuracy": 0.0013,
+        "f1": 0.0016,
+        "roc_auc": 0.0021,
+        "precision": 0.0011,
+        "recall": 0.0027
+      },
+      "test": {
+        "accuracy": 0.9585,
+        "f1": 0.9498,
+        "roc_auc": 0.9775,
+        "precision": 0.9816,
+        "recall": 0.92
+      }
+    },
+    "C: Tuned": {
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 30,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "log2",
+        "class_weight": "balanced"
+      },
+      "cv_mean": {
+        "accuracy": 0.9597,
+        "f1": 0.9518,
+        "roc_auc": 0.9765,
+        "precision": 0.9727,
+        "recall": 0.9317
+      },
+      "cv_std": {
+        "accuracy": 0.0014,
+        "f1": 0.0017,
+        "roc_auc": 0.0017,
+        "precision": 0.0025,
+        "recall": 0.0027
+      },
+      "test": {
+        "accuracy": 0.9608,
+        "f1": 0.9532,
+        "roc_auc": 0.9782,
+        "precision": 0.9722,
+        "recall": 0.9348
+      }
+    },
+    "D: Improved": {
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_depth": 20,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "class_weight": null
+      },
+      "test": {
+        "accuracy": 0.8778,
+        "f1": 0.8627,
+        "roc_auc": 0.9357,
+        "precision": 0.8427,
+        "recall": 0.8838
+      },
+      "test_phiusiil": {
+        "accuracy": 0.9265,
+        "f1": 0.9086,
+        "roc_auc": 0.9559
+      },
+      "test_second_dataset": {
+        "f1": 0.7324,
+        "roc_auc": 0.8361
+      },
+      "false_alarms": {
+        "real HTTPS sites flagged %": 5.0826,
+        "outside real sites flagged (of 116)": 15.0,
+        "outside phishing caught (of 40)": 37.0
+      }
+    }
+  },
+  "train_rows": 228683,
+  "test_rows": 57171,
+  "feature_extractor_version": 2,
+  "comparison_same_test_set": {
+    "A: Baseline": {
+      "PhiUSIIL test accuracy": 0.9593,
+      "PhiUSIIL test F1": 0.951,
+      "PhiUSIIL test ROC-AUC": 0.9746,
+      "second dataset F1": 0.6981,
+      "second dataset ROC-AUC": 0.6211,
+      "real HTTPS sites flagged %": 28.2084,
+      "...with a subdomain %": 69.3069,
+      "outside real sites flagged (of 116)": 49.0,
+      "outside real sites High (of 116)": 29.0,
+      "outside phishing caught (of 40)": 36.0,
+      "Section 12.3 legitimate passed (of 15)": 14.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    },
+    "B: Regularized": {
+      "PhiUSIIL test accuracy": 0.9577,
+      "PhiUSIIL test F1": 0.9484,
+      "PhiUSIIL test ROC-AUC": 0.9757,
+      "second dataset F1": 0.6977,
+      "second dataset ROC-AUC": 0.6724,
+      "real HTTPS sites flagged %": 28.6531,
+      "...with a subdomain %": 74.5875,
+      "outside real sites flagged (of 116)": 50.0,
+      "outside real sites High (of 116)": 22.0,
+      "outside phishing caught (of 40)": 36.0,
+      "Section 12.3 legitimate passed (of 15)": 14.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    },
+    "C: Tuned": {
+      "PhiUSIIL test accuracy": 0.9597,
+      "PhiUSIIL test F1": 0.9516,
+      "PhiUSIIL test ROC-AUC": 0.9769,
+      "second dataset F1": 0.6971,
+      "second dataset ROC-AUC": 0.6812,
+      "real HTTPS sites flagged %": 29.479,
+      "...with a subdomain %": 74.9175,
+      "outside real sites flagged (of 116)": 53.0,
+      "outside real sites High (of 116)": 29.0,
+      "outside phishing caught (of 40)": 36.0,
+      "Section 12.3 legitimate passed (of 15)": 14.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    },
+    "C + second dataset (old features)": {
+      "PhiUSIIL test accuracy": 0.9566,
+      "PhiUSIIL test F1": 0.9475,
+      "PhiUSIIL test ROC-AUC": 0.976,
+      "second dataset F1": 0.7415,
+      "second dataset ROC-AUC": 0.8541,
+      "real HTTPS sites flagged %": 16.8361,
+      "...with a subdomain %": 49.505,
+      "outside real sites flagged (of 116)": 49.0,
+      "outside real sites High (of 116)": 23.0,
+      "outside phishing caught (of 40)": 36.0,
+      "Section 12.3 legitimate passed (of 15)": 14.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    },
+    "D features, PhiUSIIL only": {
+      "PhiUSIIL test accuracy": 0.9296,
+      "PhiUSIIL test F1": 0.913,
+      "PhiUSIIL test ROC-AUC": 0.9589,
+      "second dataset F1": 0.7104,
+      "second dataset ROC-AUC": 0.6264,
+      "real HTTPS sites flagged %": 8.7675,
+      "...with a subdomain %": 23.1023,
+      "outside real sites flagged (of 116)": 16.0,
+      "outside real sites High (of 116)": 11.0,
+      "outside phishing caught (of 40)": 37.0,
+      "Section 12.3 legitimate passed (of 15)": 15.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    },
+    "D: Improved": {
+      "PhiUSIIL test accuracy": 0.9265,
+      "PhiUSIIL test F1": 0.9086,
+      "PhiUSIIL test ROC-AUC": 0.9559,
+      "second dataset F1": 0.7324,
+      "second dataset ROC-AUC": 0.8361,
+      "real HTTPS sites flagged %": 5.0826,
+      "...with a subdomain %": 15.5116,
+      "outside real sites flagged (of 116)": 15.0,
+      "outside real sites High (of 116)": 7.0,
+      "outside phishing caught (of 40)": 37.0,
+      "Section 12.3 legitimate passed (of 15)": 15.0,
+      "Section 12.3 phishing caught (of 15)": 15.0
+    }
+  }
+}
